@@ -10,7 +10,7 @@ from pumpfun.collect.tape_import import TOKEN_RESERVE_OFFSET, import_tape, read_
 from pumpfun.sim.replay import load_universe
 
 WSOL = "So11111111111111111111111111111111111111112"
-AGENT = "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s"
+WALLET_A = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin"
 DEC26_HEADER = ("block_time,ts,event_ts,slot,idx,seq,venue,venue_code,failed,mint,pool,"
                 "migration_pool,mayhem,token_2022,wallet,side,sol_lamports,token_amount,quote_mint,"
                 "quote_amount,r1,r2,r3,quote_virtual_reserves,quote_real_reserves,pool_base_mint,"
@@ -43,12 +43,12 @@ class TapeImportTest(unittest.TestCase):
 
     def dec26_tape(self):
         rows = [
-            dec26_row(100, 1, "mintA", AGENT, "sell", 7_000_000, 100, 100_000_000, 1_000_000_000_000_000, 0),
+            dec26_row(100, 1, "mintA", WALLET_A, "sell", 7_000_000, 100, 100_000_000, 1_000_000_000_000_000, 0),
             dec26_row(101, 1, "mintA", "other", "buy", 3_000_000, 50, 103_000_000, 999_999_999_999_950, 0),
             # a failed transaction moved no reserves and must be dropped
             dec26_row(102, 1, "mintA", "other", "buy", 1, 0, 0, 0, 0, failed=True),
             # a USDC-paired coin is not R1's universe
-            dec26_row(103, 1, "mintB", AGENT, "sell", 7_000_000, 10, 100_000_000, 1_000_000_000_000_000, 0,
+            dec26_row(103, 1, "mintB", WALLET_A, "sell", 7_000_000, 10, 100_000_000, 1_000_000_000_000_000, 0,
                       quote="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"),
         ]
         return self.write(DEC26_HEADER, rows)
@@ -56,7 +56,7 @@ class TapeImportTest(unittest.TestCase):
     def test_layout_is_detected_from_the_header(self):
         self.assertEqual(read_tape(self.dec26_tape())["layout"], "dec26")
         shadow = self.write(SHADOW_HEADER, [dict(zip(SHADOW_HEADER, [
-            "mintA", AGENT, "0", "7000000", "0", "100000000", "1000000000000000", "0", "0", "100", "1"]))],
+            "mintA", WALLET_A, "0", "7000000", "0", "100000000", "1000000000000000", "0", "0", "100", "1"]))],
             name="shadow.csv.gz")
         self.assertEqual(read_tape(shadow)["layout"], "shadow")
 

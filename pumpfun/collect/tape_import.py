@@ -12,7 +12,7 @@ understood, detected from the header:
             pool_quote_mint, fee_lamports, ...   (r1 = virtual SOL reserves,
             r2 = virtual token reserves, r3 = real SOL reserves)
 
-    shadow  shadowbot's own live tape:
+    shadow  a live-capture tape, as written by the shadow bot:
             mint, user, is_buy, sol, tok, vsol, vtok, rsol, x, slot, idx
 
 Why this exists: the collector only stores coins it saw created, and replay excludes
@@ -28,9 +28,10 @@ not carry. Every derivation is listed here, and nothing is invented silently:
 - real_quote_reserves: the tape's real SOL when it reports one, else virtual SOL minus
   the 30 SOL virtual offset, and never zero. The engine uses this only to check that
   our own sell can be paid out of the curve.
-- creator: not in either layout. A placeholder key is written so the 95 bps protocol +
-  30 bps creator fee (125 bps each way, the rate shadowbot's locked rules assume) is
-  charged. `--no-creator-fee` writes the zero key instead, which waives that 30 bps.
+- creator: not in either layout. A real coin pays a 30 bps creator fee, so a placeholder
+  key is written and the standard 95 bps protocol + 30 bps creator rate applies. This
+  reconstructs missing data rather than choosing a fee model; `--no-creator-fee` writes
+  the zero key instead, which waives the 30 bps, if that is what you want to test.
 - fee_basis_points on every trade: 95, the on-chain curve fee. Replay drops coins whose
   trades report anything else.
 - token_amount: the shadow layout does not record it (0 is written). It is only used for
