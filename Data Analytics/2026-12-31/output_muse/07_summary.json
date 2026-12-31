@@ -1,0 +1,64 @@
+{
+  "confirmed": [],
+  "decided": {
+    "copy_bot": {
+      "clip_signs": [
+        -0.1387839437132854,
+        2.419905062624651,
+        1.2099525313123256
+      ],
+      "gap0": 0.14529081283538336,
+      "gap3": 0.11555230077185885,
+      "status": "LEAD",
+      "top3_share": null
+    },
+    "counter_bot": {
+      "clip_signs": [
+        5.456471183445791,
+        2.1825884733783165,
+        1.091294236689158
+      ],
+      "gap0": 0.022393688257813738,
+      "gap3": 0.0107136020521202,
+      "status": "LEAD",
+      "top3_share": 1.094074556574996
+    },
+    "dip_after_spike": {
+      "clip_signs": [
+        -0.6673742361552377,
+        -0.846700390825446,
+        -0.4446156974896024
+      ],
+      "gap0": 0.2637477253676969,
+      "gap3": 0.1741203833414254,
+      "status": "LEAD",
+      "top3_share": null
+    },
+    "first_spike": {
+      "clip_signs": null,
+      "gap0": -0.09638143025447646,
+      "gap3": -0.09578673248149705,
+      "status": "REJECTED",
+      "top3_share": 0.9134206617489181
+    },
+    "launch_snipe": {
+      "clip_signs": null,
+      "gap0": 0.013380135792738154,
+      "gap3": -0.018277492818830912,
+      "status": "REJECTED",
+      "top3_share": null
+    },
+    "whale_exit_crumb": {
+      "clip_signs": null,
+      "gap0": -0.010012214751462963,
+      "gap3": 0.00021025371847788448,
+      "status": "REJECTED",
+      "top3_share": null
+    }
+  },
+  "leads": [
+    "counter_bot",
+    "copy_bot",
+    "dip_after_spike"
+  ]
+}

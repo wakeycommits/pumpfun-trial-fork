@@ -1,0 +1,181 @@
+{
+  "archetypes": {
+    "fast scalper": 256,
+    "insider / dev": 12,
+    "launch sniper": 10,
+    "patient reverter": 108,
+    "spread capture (market maker)": 94,
+    "swing / holder": 103
+  },
+  "cheap_candidates": [
+    {
+      "archetype": "patient reverter",
+      "mayhem": 1.0,
+      "med_cost": 0.008777904443264602,
+      "med_entry_age": 93.0,
+      "med_hold": 67.5,
+      "med_ret": 2.183273231251533,
+      "n_rt": 14,
+      "peak_capital_sol": 0.03922111,
+      "wallet": "8WZwQJna2Kc9212usM2GhQSknk8sec5qScsq9FU29iLV",
+      "win": 0.7857142857142857
+    },
+    {
+      "archetype": "fast scalper",
+      "mayhem": 1.0,
+      "med_cost": 0.0097848775,
+      "med_entry_age": 52.5,
+      "med_hold": 22.0,
+      "med_ret": 0.8102486192621519,
+      "n_rt": 14,
+      "peak_capital_sol": 0.08806482599999998,
+      "wallet": "DzdbZ96S213SFfiPHvo3BFiLpMUt2Ses6AFb9NiLTGfC",
+      "win": 1.0
+    },
+    {
+      "archetype": "fast scalper",
+      "mayhem": 1.0,
+      "med_cost": 0.04062095099999366,
+      "med_entry_age": 62.0,
+      "med_hold": 35.0,
+      "med_ret": 0.5725316721413047,
+      "n_rt": 39,
+      "peak_capital_sol": 0.162483804,
+      "wallet": "AvVBgxnrosegCoDjQ8A729gXu73Q12zPgR5Dak3U2Mhg",
+      "win": 0.6923076923076923
+    },
+    {
+      "archetype": "fast scalper",
+      "mayhem": 1.0,
+      "med_cost": 0.081261953,
+      "med_entry_age": 100.0,
+      "med_hold": 41.0,
+      "med_ret": 0.5043927259575558,
+      "n_rt": 11,
+      "peak_capital_sol": 0.243872955,
+      "wallet": "9VTpKcU8sU7yjKmAzGdxff2oMYjriui1SgRXsvRmVcbP",
+      "win": 0.7272727272727273
+    },
+    {
+      "archetype": "insider / dev",
+      "mayhem": 1.0,
+      "med_cost": 0.02959523300001401,
+      "med_entry_age": 0.0,
+      "med_hold": 35.0,
+      "med_ret": 0.34126115851157524,
+      "n_rt": 13,
+      "peak_capital_sol": 0.06210851700001401,
+      "wallet": "6igAm9uZ15zAnoyU3K26DToJ7EhCsxikCXAF63Qu1U7K",
+      "win": 0.6153846153846154
+    },
+    {
+      "archetype": "insider / dev",
+      "mayhem": 1.0,
+      "med_cost": 0.006230777678333321,
+      "med_entry_age": 47.0,
+      "med_hold": 43.0,
+      "med_ret": 0.24996908688718045,
+      "n_rt": 45,
+      "peak_capital_sol": 0.07863279202821988,
+      "wallet": "9tGETPDgPFzC6gcuXxCk6dix6S9JYcgFKFcRXuBbrkK8",
+      "win": 0.5555555555555556
+    },
+    {
+      "archetype": "fast scalper",
+      "mayhem": 1.0,
+      "med_cost": 0.0127636525,
+      "med_entry_age": 37.0,
+      "med_hold": 5.5,
+      "med_ret": 0.1877078094747725,
+      "n_rt": 18,
+      "peak_capital_sol": 0.034856215,
+      "wallet": "43nhvD3mXFVKr5A1ysKvaWPfxoYgjsiagawBcRWsDUMP",
+      "win": 0.7777777777777778
+    },
+    {
+      "archetype": "fast scalper",
+      "mayhem": 1.0,
+      "med_cost": 0.049169493,
+      "med_entry_age": 108.0,
+      "med_hold": 19.5,
+      "med_ret": 0.11559278229694159,
+      "n_rt": 12,
+      "peak_capital_sol": 0.049169493,
+      "wallet": "5eWHMMLnFin6KVDc99c14kVqxCwdzZZiUYei46hz5muF",
+      "win": 0.75
+    },
+    {
+      "archetype": "fast scalper",
+      "mayhem": 0.0,
+      "med_cost": 0.001782442048587336,
+      "med_entry_age": 326.0,
+      "med_hold": 52.5,
+      "med_ret": 0.03655717899412059,
+      "n_rt": 26,
+      "peak_capital_sol": 0.00543374418119498,
+      "wallet": "6A5eVBzDdypYpvDsUcvfGuKh6zjHHa5UMow96R8CAUrQ",
+      "win": 0.6923076923076923
+    },
+    {
+      "archetype": "launch sniper",
+      "mayhem": 0.0,
+      "med_cost": 0.009981542,
+      "med_entry_age": 15.0,
+      "med_hold": 327.0,
+      "med_ret": 0.03645496582819341,
+      "n_rt": 11,
+      "peak_capital_sol": 0.10979696199999998,
+      "wallet": "8R8x2qdKrtgWo4mrUqxvTstvSk1BCv7dg4oE63WfT1g2",
+      "win": 1.0
+    },
+    {
+      "archetype": "patient reverter",
+      "mayhem": 0.0,
+      "med_cost": 0.0021339479260219663,
+      "med_entry_age": 236.0,
+      "med_hold": 123.0,
+      "med_ret": 0.035943938837059486,
+      "n_rt": 14,
+      "peak_capital_sol": 0.008696173058098491,
+      "wallet": "8fyQcEzMuLi3BoRh7bAfj3jUeekBkh98XEYTmwpZfr8e",
+      "win": 0.6428571428571429
+    },
+    {
+      "archetype": "fast scalper",
+      "mayhem": 0.0,
+      "med_cost": 0.098815431,
+      "med_entry_age": 102.0,
+      "med_hold": 3.5,
+      "med_ret": 0.02992114156745429,
+      "n_rt": 12,
+      "peak_capital_sol": 0.098815431,
+      "wallet": "6XxT3zFtX2LvcRiwBSeh7toXfxuQYrTQoqLHtGURtAFd",
+      "win": 0.8333333333333334
+    },
+    {
+      "archetype": "fast scalper",
+      "mayhem": 0.0,
+      "med_cost": 0.07361153849999999,
+      "med_entry_age": 565.0,
+      "med_hold": 43.0,
+      "med_ret": 0.020436780876228466,
+      "n_rt": 18,
+      "peak_capital_sol": 0.21534282100000002,
+      "wallet": "8kW1rbYsMjhxK3LA7EfzcadiUjBPdKBARFUF3dJ7paPE",
+      "win": 0.5555555555555556
+    },
+    {
+      "archetype": "patient reverter",
+      "mayhem": 0.0,
+      "med_cost": 7.3301e-05,
+      "med_entry_age": 529.0,
+      "med_hold": 96.0,
+      "med_ret": 0.014449892000121034,
+      "n_rt": 59,
+      "peak_capital_sol": 0.001000798367294453,
+      "wallet": "3SFvQgCYt7t1P9rg51ypwod9UhPwkBRmFkG3ZBXUWZGt",
+      "win": 0.6101694915254238
+    }
+  ],
+  "n_wallets": 583
+}
