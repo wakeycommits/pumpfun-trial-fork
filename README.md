@@ -51,6 +51,13 @@ pumpfun dashboard --lang ko                       # 한국어 UI (or pick it in 
 pumpfun --help
 ```
 
+With a trade tape instead of a collector database, and for mayhem-mode coins:
+
+```bash
+pumpfun import-tape tape.csv.gz --db data/mayhem.db
+pumpfun sim --strategy <name> --mayhem --db data/mayhem.db
+```
+
 The collector uses the public mainnet RPC by default. It works, but it is rate limited and drops the connection now and then; set `SOLANA_WS_URL` to your own RPC websocket for anything long-running. Data goes to `./data`, or `$PUMPFUN_DATA`.
 
 ## How it works
@@ -105,12 +112,12 @@ Hooks: `on_create`, `on_trade`, `on_complete`, `on_tick` (called while you hold,
 ```
 pumpfun/
   cli.py                 the `pumpfun` command
-  collect/               collector, log filter, IDL decoder, SQLite store, idl/pump.json
+  collect/               collector, log filter, IDL decoder, SQLite store, tape import, idl/pump.json
   sim/                   market model, replay, engine, report, runner, strategies/
   dashboard/             Streamlit app (i18n.py + ko.py: English UI with Korean)
   sample.py              build / unpack the bundled sample
   samples/               half an hour of real data (7.6 MB gzip)
-tests/                   50 tests, real mainnet transactions as fixtures
+tests/                   59 tests, real mainnet transactions as fixtures
 docs/                    design notes and protocol notes
 ```
 
@@ -125,7 +132,12 @@ PUMP_DB=data/pump.db python3 -m unittest discover tests  # replay everything you
 
 - Our own trades move the curve for our fills, but everyone else's recorded trades are replayed unchanged. Entry size is capped at 2% of the curve's reserves to keep that error small.
 - After graduation, positions are sold at the PumpSwap pool's opening reserves with a haircut; PumpSwap trades are not collected yet.
-- Mayhem-mode coins and coins paired with anything other than SOL are excluded.
+- Mayhem-mode coins and coins paired with anything other than SOL are excluded by
+  default. `pumpfun import-tape` builds a database from an exported tape and `--mayhem`
+  admits those coins, for testing strategies written against them. Their trades keep the
+  collector's `(slot, event)` order, because a reserve chain cannot order them: the
+  mayhem agent resets the coin's virtual SOL reserves. Everything else — fills, latency,
+  fees, costs and how a run is scored — is the same code path as any other coin.
 - Pump.fun changes its programs every few weeks. When `decode_err` appears in the collector's output or the replay tests fail, update `pumpfun/collect/idl/pump.json` from [pump-public-docs](https://github.com/pump-fun/pump-public-docs).
 
 ## License

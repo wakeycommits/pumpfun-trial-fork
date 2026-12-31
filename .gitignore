@@ -7,3 +7,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Downloaded hand-off bundles and tapes (may contain credentials; never commit)
+google_drive/
+*.zip

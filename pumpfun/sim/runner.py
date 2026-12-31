@@ -7,6 +7,9 @@ Run a paper-trading strategy over the collected data and print a summary.
     pumpfun sim --strategy launch_sniper --period test --save
     pumpfun sim --strategy launch_sniper --hours 6           # only the last 6 hours (faster)
 
+`--mayhem` admits mayhem-mode coins, which are excluded by default; see
+pumpfun/collect/tape_import.py for how to get their data into a database.
+
 Coins are used only when the collector covered at least `--min-coverage-minutes`
 after their create (default: hold time + baseline entry window), so every run
 and the baseline trade the same set of coins and few positions are cut off by
@@ -98,6 +101,12 @@ def add_arguments(p: argparse.ArgumentParser):
     p.add_argument("--priority-fee", type=float, default=0.0005, help="SOL per transaction")
     p.add_argument("--drop-rate", type=float, default=0.0)
     p.add_argument("--haircut", type=float, default=0.10, help="pool price cut at the graduation exit")
+    p.add_argument("--mayhem", action="store_true",
+                   help="also admit mayhem-mode coins (their trades keep the collector's order "
+                        "instead of being chained by reserves)")
+    p.add_argument("--max-size-vs-reserves", type=float, default=None,
+                   help="cap an entry at this share of the curve's virtual quote reserves "
+                        "(default 0.02, the engine's own default)")
     p.add_argument("--min-coverage-minutes", type=float, help="default: hold + entry window")
     p.add_argument("--hours", type=float, help="only coins created in the last N hours of data (default: all)")
     p.add_argument("--period", choices=["all", "tune", "test"], default="all")
@@ -111,7 +120,7 @@ def add_arguments(p: argparse.ArgumentParser):
 def main(args: argparse.Namespace):
     args.db = args.db or str(default_db())
     t0 = time.time()
-    universe = load_universe(args.db, since_slot(args.db, args.hours))
+    universe = load_universe(args.db, since_slot(args.db, args.hours), include_mayhem=args.mayhem)
     coverage = args.min_coverage_minutes
     if coverage is None:
         coverage = args.hold_minutes + args.entry_window_minutes
@@ -126,7 +135,10 @@ def main(args: argparse.Namespace):
 
     config = EngineConfig(observe_delay_slots=args.observe_delay, land_slots=args.land, intra_slot=args.intra,
                           priority_fee=int(args.priority_fee * LAMPORTS_PER_SOL), drop_rate=args.drop_rate,
-                          post_grad_haircut=args.haircut, seed=args.seed)
+                          post_grad_haircut=args.haircut, seed=args.seed,
+                          max_size_vs_reserves=(args.max_size_vs_reserves
+                                                if args.max_size_vs_reserves is not None
+                                                else EngineConfig.max_size_vs_reserves))
     strategy = make_strategy(args.strategy, args, args.size, spm)
     result = run(universe, strategy, config)
     summary = summarize(result)
