@@ -77,6 +77,9 @@ def make_strategy(name: str, args, size_sol: float, spm: float):
     """`spm`: slots per minute, measured from the data (see replay.slots_per_minute)."""
     exit_rules = dict(size_sol=size_sol, slippage_bps=args.slippage_bps, take_profit=args.take_profit,
                       stop_loss=args.stop_loss, max_hold_slots=int(args.hold_minutes * spm))
+    if name == "r1_agent_sell":
+        # Its own frozen exit rules and its own guard; only the size is the caller's.
+        return STRATEGIES[name](size_sol=size_sol)
     if name == "random_baseline":
         return STRATEGIES[name](entry_window_slots=int(args.entry_window_minutes * spm),
                                 seed=args.seed, **exit_rules)
@@ -86,7 +89,8 @@ def make_strategy(name: str, args, size_sol: float, spm: float):
 def add_arguments(p: argparse.ArgumentParser):
     p.add_argument("--db", default=None, help="SQLite file (default: data/pump.db)")
     p.add_argument("--strategy", choices=sorted(STRATEGIES), default="launch_sniper")
-    p.add_argument("--size", type=float, default=0.1, help="SOL per entry (default 0.1)")
+    p.add_argument("--size", type=float, default=None,
+                   help="SOL per entry (default 0.1, or the strategy's own locked size)")
     p.add_argument("--slippage-bps", type=int, default=1500)
     p.add_argument("--take-profit", type=float, default=1.0, help="+1.0 = exit at +100%%")
     p.add_argument("--stop-loss", type=float, default=-0.5, help="-0.5 = exit at -50%%")
@@ -98,6 +102,12 @@ def add_arguments(p: argparse.ArgumentParser):
     p.add_argument("--priority-fee", type=float, default=0.0005, help="SOL per transaction")
     p.add_argument("--drop-rate", type=float, default=0.0)
     p.add_argument("--haircut", type=float, default=0.10, help="pool price cut at the graduation exit")
+    p.add_argument("--mayhem", action="store_true",
+                   help="also admit mayhem-mode coins (needed by r1_agent_sell; their trades keep "
+                        "the collector's order instead of being chained by reserves)")
+    p.add_argument("--max-size-vs-reserves", type=float, default=None,
+                   help="cap an entry at this share of the curve's virtual quote reserves (default 0.02; "
+                        "1.0 for r1_agent_sell, whose 0.002 SOL is large against a drained curve)")
     p.add_argument("--min-coverage-minutes", type=float, help="default: hold + entry window")
     p.add_argument("--hours", type=float, help="only coins created in the last N hours of data (default: all)")
     p.add_argument("--period", choices=["all", "tune", "test"], default="all")
@@ -111,12 +121,22 @@ def add_arguments(p: argparse.ArgumentParser):
 def main(args: argparse.Namespace):
     args.db = args.db or str(default_db())
     t0 = time.time()
-    universe = load_universe(args.db, since_slot(args.db, args.hours))
+    universe = load_universe(args.db, since_slot(args.db, args.hours), include_mayhem=args.mayhem)
     coverage = args.min_coverage_minutes
-    if coverage is None:
-        coverage = args.hold_minutes + args.entry_window_minutes
     spm = slots_per_minute(args.db)
-    universe = select_coins(universe, int(coverage * spm), args.period)
+    fixed_coverage = getattr(STRATEGIES[args.strategy], "min_coverage_slots", None)
+    if coverage is None and fixed_coverage is not None:
+        coverage_slots = fixed_coverage
+    elif coverage is None:
+        coverage_slots = int((args.hold_minutes + args.entry_window_minutes) * spm)
+    else:
+        coverage_slots = int(coverage * spm)
+    universe = select_coins(universe, coverage_slots, args.period)
+    size = args.size if args.size is not None else getattr(
+        STRATEGIES[args.strategy], "default_size_sol", 0.1)
+    cap = args.max_size_vs_reserves
+    if cap is None:
+        cap = 1.0 if args.strategy == "r1_agent_sell" else 0.02
     window = f"last {args.hours:g}h" if args.hours else "all data"
     print(f"{len(universe.coins)} coins ({window}, {args.period}, {60 / spm:.3f} s per slot), "
           f"loaded in {time.time() - t0:.1f}s; not used: "
@@ -126,18 +146,19 @@ def main(args: argparse.Namespace):
 
     config = EngineConfig(observe_delay_slots=args.observe_delay, land_slots=args.land, intra_slot=args.intra,
                           priority_fee=int(args.priority_fee * LAMPORTS_PER_SOL), drop_rate=args.drop_rate,
-                          post_grad_haircut=args.haircut, seed=args.seed)
-    strategy = make_strategy(args.strategy, args, args.size, spm)
+                          post_grad_haircut=args.haircut, seed=args.seed,
+                          max_size_vs_reserves=cap)
+    strategy = make_strategy(args.strategy, args, size, spm)
     result = run(universe, strategy, config)
     summary = summarize(result)
     print()
-    print(format_summary(summary, f"== {args.strategy}  size {args.size} SOL, d={args.observe_delay} L={args.land}, "
+    print(format_summary(summary, f"== {args.strategy}  size {size} SOL, d={args.observe_delay} L={args.land}, "
                                   f"{args.intra} of slot  {strategy.params()}"))
 
     rows = [(args.strategy, summary)]
     baseline_summary = None
     if args.baseline and args.strategy != "random_baseline":
-        baseline = run(universe, make_strategy("random_baseline", args, args.size, spm), config)
+        baseline = run(universe, make_strategy("random_baseline", args, size, spm), config)
         baseline_summary = summarize(baseline)
         print()
         print(format_summary(baseline_summary, "== random_baseline (same size and exit rules)"))

@@ -6,6 +6,7 @@ pumpfun: collect Pump.fun on-chain events and paper-trade strategies on them.
     pumpfun sim --baseline           # run a strategy over the collected data
     pumpfun dashboard                # the dashboard on your own data
     pumpfun sample --from data/pump.db --end-slot N   # rebuild the bundled sample (maintainers)
+    pumpfun import-tape tape.csv.gz --db data/mayhem.db   # use an exported trade tape
 
 Data goes to ./data, or $PUMPFUN_DATA when it is set.
 """
@@ -67,6 +68,20 @@ def cmd_sample(args):
     print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB) and {packed} ({packed.stat().st_size / 1e6:.1f} MB)")
 
 
+def import_tape_doc():
+    from pumpfun.collect import tape_import
+    return tape_import.__doc__
+
+
+def cmd_import_tape(args):
+    from pumpfun.collect.tape_import import import_tape
+    stats = import_tape(args.tape, args.db, layout=args.layout,
+                        creator=None if args.no_creator_fee else args.creator)
+    print(f"{stats['layout']} tape: {stats['coins']} coins, {stats['trades']} trades, "
+          f"slots {stats['first_slot']}..{stats['last_slot']}")
+    print(f"wrote {args.db}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="pumpfun", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -75,6 +90,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.required = True
 
     from pumpfun.collect import collector
+    from pumpfun.collect.tape_import import PLACEHOLDER_CREATOR
     from pumpfun.sim import runner
 
     p = sub.add_parser("collect", help="record live Pump.fun events into SQLite",
@@ -107,6 +123,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", default="data/sample.db", help="unpacked sample to write")
     p.add_argument("--packed", default=str(PACKED_SAMPLE), help="gzip file shipped in the package")
     p.set_defaults(func=cmd_sample)
+
+    p = sub.add_parser("import-tape", help="build a database from an exported trade tape",
+                       description=import_tape_doc(), formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("tape", help="CSV or CSV.gz tape")
+    p.add_argument("--db", default="data/tape.db", help="SQLite file to write (overwritten)")
+    p.add_argument("--layout", choices=["auto", "dec26", "shadow"], default="auto",
+                   help="tape layout (default: detect from the header)")
+    p.add_argument("--creator", default=PLACEHOLDER_CREATOR, help="creator key recorded for every coin")
+    p.add_argument("--no-creator-fee", action="store_true",
+                   help="record the zero key as creator, which waives the 30 bps creator fee")
+    p.set_defaults(func=cmd_import_tape)
     return parser
 
 
