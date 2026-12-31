@@ -56,6 +56,9 @@ fi
   echo "### tape: $TAPE"
   echo "### out:  $OUT"
   echo "### python: $("$PY" -c 'import sys;print(sys.version.split()[0])')"
+  # record library versions: a rerun in a different environment is only a
+  # reproduction if we can say *which* environment
+  echo "### libs:   $("$PY" -c 'import pandas,numpy;print("pandas",pandas.__version__,"numpy",numpy.__version__)' 2>/dev/null || echo unknown)"
 } | tee "$OUT/RUNLOG.txt" >&2
 
 for s in s01_integrity s02_wallets s03_bots s04_probes s05_speed s06_logic s07_report; do
