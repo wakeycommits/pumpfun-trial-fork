@@ -28,13 +28,19 @@ fee each way (95 bps protocol + 30 bps creator), no priority fee.
 ```bash
 pumpfun import-tape <tape.csv.gz> --db data/mayhem.db
 pumpfun sim --strategy r1_agent_sell --mayhem --db data/mayhem.db \
-    --observe-delay 0 --land 1 --priority-fee 0
+    --observe-delay 0 --land 1 --priority-fee 0.0001
 ```
 
 `--observe-delay 0 --land 1` is what puts the buy at the end of `trigger + 1`, and the
 sell at the end of `signal + 1`: an order decided in slot `s` lands in `s + 1`, which is
-the timing the rule set is written for. `--priority-fee 0` makes a guarded-out buy cost
-exactly one base fee.
+the timing the rule set is written for.
+
+The priority fee is the single largest input to the result, so it is a command-line
+argument rather than a constant, and `0.0001` SOL per transaction is the smallest figure
+worth calling realistic. This strategy has to land in the slot after the agent's sell,
+which is a fee auction it cannot win for free. Pass `--priority-fee 0` only to reproduce
+the original bot's own cost model (5,000 lamports per transaction); that assumption is
+what made the bot's paper numbers look plausible, and it is not a result.
 
 ## Why a tape import is needed
 
@@ -76,23 +82,44 @@ only in r1_locked: 0      only in the port: 0      PARITY: IDENTICAL
 The original admits 177 triggers, opens 85 of them and has the guard block 51 — the same
 ~40% blocked-by-guard rate the port reports below.
 
-## Results
+## Results: the cost is the result
 
-Two hours, 0.002 SOL per entry, `--observe-delay 0 --land 1 --priority-fee 0`:
+Dec 26 random hour, 0.002 SOL per entry, `--observe-delay 0 --land 1`, varying only the
+priority fee. A position is 2,000,000 lamports, so a per-transaction fee is a large share
+of it:
 
-| Hour | Coins / trades | Entries | Blocked by guard | Mean / trade | Median | Total PnL | Before costs | Profit factor |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Dec 26, 05:49 UTC (random hour) | 1,504 / 128,541 | 73 | 49 (40%) | +0.7% | −7.2% | −0.0010 SOL | +0.0055 | 1.03 |
-| Dec 31, live hour (shadowbot's tape) | 3,620 / 201,077 | 62 | 47 (43%) | −9.4% | −10.6% | −0.0142 SOL | −0.0086 | 0.57 |
+| priority fee / transaction | share of an entry | entries | blocked by guard | total PnL | profit factor |
+| --- | --- | --- | --- | --- | --- |
+| 0 (the original bot's model) | 0% | 73 | 49 | −0.0010 SOL | 1.03 |
+| 10,000 lamports | 0.5% | 73 | 49 | −0.0030 SOL | 0.96 |
+| 50,000 lamports | 2.5% | 73 | 49 | −0.0108 SOL | 0.71 |
+| 100,000 lamports | 5% | 73 | 49 | −0.0205 SOL | 0.50 |
+| 500,000 lamports (this repo's default) | 25% | 73 | 49 | −0.0985 SOL | 0.05 |
 
-On the Dec 26 hour the result also flips sign with the latency assumption — total PnL
-−0.0074 to +0.0076 SOL over `d=1 L=1` to `d=2 L=2`, on the same trades. A rule set whose
-sign depends on a one-slot assumption, measured on ~70 entries, has not been shown to
-work or to fail.
+Only the zero-fee row even approaches break-even, and that row is the bot's assumption
+rather than a measurement. Every realistic fee puts the rule set under water, and it never
+recovers as the fee rises.
 
-The rule set's own bar is n ≥ 300 buy attempts, mean return > 0 and t ≥ 2 on hourly
-blocks. An hour is ~70 entries, so it needs at least five hours, and preferably the whole
-untouched test day, imported the same way before any of this means anything.
+The gross edge, with every cost added back, shows why no fee level rescues it:
+
+| entry size | gross edge per trade, before all costs |
+| --- | --- |
+| 0.002 SOL | +3.8% |
+| 0.01 SOL | −15.4% |
+| 0.05 SOL | −46.5% |
+
+A small entry keeps a positive gross edge but cannot carry a fixed per-transaction fee, nor
+the 1,844,400 lamport one-time wallet rent (1.2% per trade over 73 entries). A large entry
+dilutes the fee, but our own order moves a curve that the agent has just drained to a
+median 0.095 SOL of virtual reserves, which takes the gross edge negative. The band where
+both conditions hold is empty, so this is not a size that needs tuning: the trade does not
+fit between its own impact and its own fees.
+
+The two hours also disagree with each other, and on Dec 26 the sign flips with the latency
+assumption alone — total PnL −0.0074 to +0.0076 SOL over `d=1 L=1` to `d=2 L=2`, on the
+same trades. The rule set's own bar is n ≥ 300 buy attempts, mean return > 0 and t ≥ 2 on
+hourly blocks; an hour is ~70 entries. Neither hour is a verdict on its own, but the
+cost-versus-size squeeze above does not depend on either of them.
 
 ## Where this differs from the shadow bot
 
@@ -124,3 +151,8 @@ untouched test day, imported the same way before any of this means anything.
   (`data_end`), and coins already past their create when the tape starts join mid-life.
 - The tapes record no creator key, so the 30 bps creator fee is an assumption; if mayhem
   coins pay no creator fee, every result here is ~30 bps per side too pessimistic.
+- A priority fee is not a rounding error at this size, and it is not modelled by the
+  original rules: the rule set's cost model is a 5,000 lamport base fee and nothing else.
+  Read every figure above against the fee row that produced it.
+- The rule set was picked from 72 variants on Dec 26 and Dec 27, so those two days cannot
+  test it. Dec 16 is the only untouched day in the hand-off, and it is the one to run.
