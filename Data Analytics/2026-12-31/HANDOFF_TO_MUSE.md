@@ -110,3 +110,68 @@ cycle 1 and it is what cycle 2 should attack.
 * `CONFIRMED` requires: >2% gap at slot+0, still positive at slot+3, survives 100 bps of
   slippage, the $7 account up at every clip size, and the 3 best trades under 60% of profit.
   Loosening that bar to make a rule pass is the failure mode this pack exists to prevent.
+
+---
+
+# Cycle 2 — day-scale scan (this supersedes cycle 1 as the thing to run)
+
+Cycle 1 is closed and reproduced; `output/` and `output_muse/` are history. Cycle 2 is
+`cycle-2/`, and it is built for a **full day** rather than five minutes. Read
+`cycle-2/README.md` first — it has the method, the two gates, the disclosures and the verdict rules.
+
+## What to run
+
+```bash
+cd "Data Analytics/2026-12-31"
+git pull --rebase origin arena/edf81f59-pumpfun-trial-fork
+python3 -m venv .venv && ./.venv/bin/pip install -q -r requirements.txt   # first run only
+
+PYTHON=./.venv/bin/python bash cycle-2/run_cycle2.sh "<local path to the full Dec 27 tape>" output_muse_cycle2
+```
+
+* Pass the **full local Dec 27 tape**, not the 5-minute slice. A directory of parquet shards, a
+  single `trades-*.csv.gz`, or a zip all work; `c0_discover.py` reports what it found and every
+  later stage must agree with it.
+* **Do not upload or commit any tape file.** Tapes stay on your disk. Only `output_muse_cycle2/`
+  and one appended AgentLog line go into the repo.
+* Stages: `c0_discover` → `c1_validate` (auto-skips on tapes over 300k rows because it reruns
+  cycle 1's slow matcher; force with `CYCLE2_VALIDATE=1`) → `c1_wallets` → `c2_probes` →
+  `c2_speed` → `c2_logic` → `c2_validate`.
+* The two gates are `c1_validate.py` (does the new FIFO still match cycle 1's numbers) and
+  `c2_validate.py` (does every probe cell match cycle 1 or fall in a documented "expected shift"
+  class). Both exit non-zero on failure. **If a gate fails, do not patch the scripts** — put the
+  traceback or the UNEXPLAINED rows in `output_muse_cycle2/FAILURE.txt`, log FAILED, stop.
+* If `output_muse_cycle2/c1_wallets.csv` is over ~25 MB, commit it gzipped
+  (`gzip -k c1_wallets.csv`) and say so in the log line. Everything else should be small.
+
+## What to check before logging DONE
+
+1. `RUNLOG.txt` ends with `### done` and lists **no** FAILED stage.
+2. `c2_logic.md` has a verdict table with at least one row per surviving probe.
+3. `c2_validation.md` verdict reads PASS (when the gate ran) and its "unexplained" count is 0.
+4. `c2_probes.md` shows the block count and per-block stability, not just a pooled mean.
+5. Nothing in `output_muse_cycle2/` was hand-edited.
+
+## What cycle 2 was already checked against (so you can sanity-check your run)
+
+On the committed 5-minute slice, cycle 2 reproduces cycle 1 exactly where it has to:
+
+* FIFO gate: total PnL matches to **5.9e-11 SOL**, max per-wallet difference **7.2e-12 SOL**,
+  identical wallet sets.
+* Probe gate: **60 cells bit-identical** to cycle 1's `04_probes.csv`, **0 unexplained**. The 45
+  cells that move are exactly the two documented classes: `copy_bot`/`counter_bot` (mirror
+  wallets re-selected from c1's one-row-per-sell wallet table) and `whale_exit_crumb` (built per
+  block with `rt=None`).
+* Cycle 1's `scripts/common.py` gained a `normalize_trades(raw)` extraction so streaming can
+  normalise a chunk at a time. Re-running all of cycle 1 after that change reproduces `output/`
+  byte-for-byte (every stage report, CSV and the parquet; only `RUNLOG.txt` timestamps differ).
+
+`cycle-2/output_reference/` is a full committed run of the pipeline on the 5-minute slice — diff
+your own run against it if you want to confirm your environment behaves the same.
+
+## The one bias cycle 2 cannot remove, so it says so out loud
+
+`copy_bot` and `counter_bot` mirror wallets chosen from the **whole tape's** wallet ranking. A
+live bot could not have known in advance which wallets would end up profitable, so those two are
+an upper bound, not a forecast. If you want to attack it next cycle, the move is a split-tape
+run: select wallets on the first half of the day, test on the second.

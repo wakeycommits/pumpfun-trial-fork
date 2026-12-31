@@ -1,0 +1,33 @@
+### cycle 2 run
+### started: 2026-12-31T20:37:26Z
+### tape:   /home/user/pumpfun-trial-fork/Data Analytics/2026-12-31/tape/dec27-5min
+### out:    /tmp/cyc2run
+### python: Python 3.11.2
+### libs: python 3.11.2 | pandas 3.1.2 | numpy 2.4.6 | pyarrow 26.0.1
+### trade rows (from parquet footers): 134877
+### FIFO equivalence gate: running
+
+### stage: c0_discover -- started 20:37:27Z
+### stage c0_discover ok (0s)
+
+### stage: c1_validate -- started 20:37:27Z
+### stage c1_validate ok (67s)
+
+### stage: c1_wallets -- started 20:38:34Z
+### stage c1_wallets ok (11s)
+
+### stage: c2_probes -- started 20:38:45Z
+### stage c2_probes ok (5s)
+
+### stage: c2_speed -- started 20:38:50Z
+### stage c2_speed ok (2s)
+
+### stage: c2_logic -- started 20:38:52Z
+### stage c2_logic ok (3s)
+
+### stage: c2_validate -- started 20:38:55Z
+### stage c2_validate ok (0s)
+
+### finished: 2026-12-31T20:38:55Z
+### result: all stages ok
+### done

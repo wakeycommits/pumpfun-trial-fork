@@ -1,0 +1,27 @@
+{
+  "fifo": {
+    "bag_pairs": 2625,
+    "pairs": 27190,
+    "pairs_no_buy": 6365,
+    "sells": 21604
+  },
+  "kind": "dir",
+  "landed_rows": 73234,
+  "n_cheap": 3,
+  "n_consistent": 70,
+  "n_rankable": 374,
+  "n_wallets": 4684,
+  "pooled": {
+    "mean_ret": 0.20749817788600922,
+    "median_ret": -2.034081717283698e-06,
+    "n_roundtrips": 21604,
+    "p10_ret": -0.26137951016426086,
+    "p90_ret": 0.31608620285987854,
+    "win_rate": 0.48902980929457507
+  },
+  "rows_from_footers": 134877,
+  "runtime_s": 10.6,
+  "shards": 16,
+  "tape": "/home/user/pumpfun-trial-fork/Data Analytics/2026-12-31/tape/dec27-5min",
+  "tape_shards": 1
+}

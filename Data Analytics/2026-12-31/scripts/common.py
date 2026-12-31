@@ -163,6 +163,15 @@ def load_trades(tape: Tape) -> pd.DataFrame:
     raw = tape.table("trades")
     if raw is None:
         raise SystemExit(f"no trades table in {tape.path}")
+    return normalize_trades(raw)
+
+
+def normalize_trades(raw: pd.DataFrame) -> pd.DataFrame:
+    """Normalise a *chunk* of the trades table. Same output as load_trades.
+
+    Split out of ``load_trades`` so cycle 2's streaming reader can normalise one
+    block at a time without ever holding a whole day in memory.
+    """
     df = raw.copy()
 
     df["ts"] = pd.to_numeric(df["ts"], errors="coerce").astype("int64")

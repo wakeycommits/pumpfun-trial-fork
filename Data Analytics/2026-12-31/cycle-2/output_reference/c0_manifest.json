@@ -1,0 +1,63 @@
+{
+  "aux_files": [
+    "events.parquet",
+    "graduations.parquet",
+    "launches.parquet",
+    "liquidity.parquet"
+  ],
+  "aux_rows_from_footers": 990,
+  "columns": [
+    "block_time",
+    "ts",
+    "event_ts",
+    "slot",
+    "idx",
+    "seq",
+    "venue",
+    "venue_code",
+    "failed",
+    "mint",
+    "pool",
+    "migration_pool",
+    "mayhem",
+    "token_2022",
+    "wallet",
+    "side",
+    "sol_lamports",
+    "token_amount",
+    "quote_mint",
+    "quote_amount",
+    "r1",
+    "r2",
+    "r3",
+    "quote_virtual_reserves",
+    "quote_real_reserves",
+    "pool_base_mint",
+    "pool_quote_mint",
+    "fee_lamports",
+    "tip_lamports",
+    "compute_units",
+    "multi_hop",
+    "error",
+    "epoch"
+  ],
+  "crosses_midnight": false,
+  "days_utc": [
+    27
+  ],
+  "kind": "dir",
+  "method": "ts column scan",
+  "path": "/home/user/pumpfun-trial-fork/Data Analytics/2026-12-31/tape/dec27-5min",
+  "rows_from_footers": 134877,
+  "shard_names": [
+    "trades.parquet"
+  ],
+  "shards": 1,
+  "shards_with_unknown_rows": 0,
+  "span_h": 0.08,
+  "span_s": 299,
+  "ts_max": 1798404899,
+  "ts_min": 1798404600,
+  "ts_rows_read": 134877,
+  "window_utc": "2026-12-27 20:50:00 .. 2026-12-27 20:54:59"
+}

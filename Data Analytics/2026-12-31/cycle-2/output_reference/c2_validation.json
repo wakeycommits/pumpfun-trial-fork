@@ -1,0 +1,10 @@
+{
+  "cycle1_csv": "/home/user/pumpfun-trial-fork/Data Analytics/2026-12-31/cycle-2/../output/04_probes.csv",
+  "fifo_gate": true,
+  "n_expected_shift": 45,
+  "n_match": 60,
+  "n_unexplained": 0,
+  "rel_tol": 1e-09,
+  "unexplained": [],
+  "verdict": "PASS"
+}

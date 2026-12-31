@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "per_wallet_within_tol": true,
+    "same_wallet_set": true,
+    "total_pnl_within_tol": true
+  },
+  "per_wallet_max_abs_diff": 7.1525008138451085e-12,
+  "per_wallet_median_ret_corr": 0.9672681352160759,
+  "pnl_total_abs_diff": 5.852029971720185e-11,
+  "pnl_total_new": 89.26757970574265,
+  "pnl_total_old": 89.26757970580117,
+  "pooled_median_ret_new": -2.034081860946557e-06,
+  "pooled_median_ret_old": -2.026127350840401e-06,
+  "roundtrips_new": 21604,
+  "roundtrips_old": 33696,
+  "rows": 73234,
+  "runtime_s": 66.9,
+  "shared_wallets": 4684,
+  "stats": {
+    "bag_pairs": 2625,
+    "pairs": 27190,
+    "pairs_no_buy": 6365,
+    "sells": 21604
+  },
+  "verdict": "PASS",
+  "wallets_new": 4684,
+  "wallets_old": 4684
+}
