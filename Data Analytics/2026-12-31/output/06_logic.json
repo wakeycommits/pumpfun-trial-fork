@@ -1,0 +1,821 @@
+{
+  "cleaning": [
+    [
+      "first_spike",
+      "cleaned",
+      0.049957124847995416,
+      12.658474457066205
+    ],
+    [
+      "first_spike",
+      "raw",
+      0.04100812249520728,
+      12.658474457066205
+    ],
+    [
+      "baseline_random",
+      "cleaned",
+      -0.002238743673920284,
+      6.61561728691253
+    ],
+    [
+      "baseline_random",
+      "raw",
+      0.5871940457415056,
+      892.5809893359664
+    ]
+  ],
+  "clip_sweep": [
+    {
+      "clip": 0.05,
+      "final_equity": 0.04306080281433573,
+      "max_drawdown": -0.6999118198267866,
+      "pnl": -0.00693919718566427,
+      "probe": "copy_bot",
+      "ret": -0.1387839437132854,
+      "skipped_busy": 110,
+      "skipped_cash": 54,
+      "taken": 14,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.2857142857142857
+    },
+    {
+      "clip": 0.02,
+      "final_equity": 0.17099525313123257,
+      "max_drawdown": -0.632995136635677,
+      "pnl": 0.12099525313123256,
+      "probe": "copy_bot",
+      "ret": 2.419905062624651,
+      "skipped_busy": 155,
+      "skipped_cash": 0,
+      "taken": 23,
+      "top1_share": 1.1151998535656915,
+      "top3_share": 1.4192216861875484,
+      "win_rate": 0.34782608695652173
+    },
+    {
+      "clip": 0.01,
+      "final_equity": 0.11049762656561628,
+      "max_drawdown": -0.40264342495303385,
+      "pnl": 0.060497626565616275,
+      "probe": "copy_bot",
+      "ret": 1.2099525313123256,
+      "skipped_busy": 155,
+      "skipped_cash": 0,
+      "taken": 23,
+      "top1_share": 1.1151998535656915,
+      "top3_share": 1.4192216861875484,
+      "win_rate": 0.34782608695652173
+    },
+    {
+      "clip": 0.05,
+      "final_equity": 0.32282355917228955,
+      "max_drawdown": -0.608371841491705,
+      "pnl": 0.27282355917228956,
+      "probe": "counter_bot",
+      "ret": 5.456471183445791,
+      "skipped_busy": 152,
+      "skipped_cash": 0,
+      "taken": 24,
+      "top1_share": 0.4298994667062578,
+      "top3_share": 1.094074556574996,
+      "win_rate": 0.4166666666666667
+    },
+    {
+      "clip": 0.02,
+      "final_equity": 0.15912942366891583,
+      "max_drawdown": -0.403049273990399,
+      "pnl": 0.10912942366891583,
+      "probe": "counter_bot",
+      "ret": 2.1825884733783165,
+      "skipped_busy": 152,
+      "skipped_cash": 0,
+      "taken": 24,
+      "top1_share": 0.4298994667062577,
+      "top3_share": 1.0940745565749956,
+      "win_rate": 0.4166666666666667
+    },
+    {
+      "clip": 0.01,
+      "final_equity": 0.10456471183445791,
+      "max_drawdown": -0.2579528600603216,
+      "pnl": 0.05456471183445791,
+      "probe": "counter_bot",
+      "ret": 1.091294236689158,
+      "skipped_busy": 152,
+      "skipped_cash": 0,
+      "taken": 24,
+      "top1_share": 0.4298994667062577,
+      "top3_share": 1.0940745565749956,
+      "win_rate": 0.4166666666666667
+    },
+    {
+      "clip": 0.05,
+      "final_equity": 0.016631288192238115,
+      "max_drawdown": -0.6673742361552377,
+      "pnl": -0.03336871180776189,
+      "probe": "dip_after_spike",
+      "ret": -0.6673742361552377,
+      "skipped_busy": 14,
+      "skipped_cash": 235,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "clip": 0.02,
+      "final_equity": 0.0076649804587277,
+      "max_drawdown": -0.8676829814429899,
+      "pnl": -0.042335019541272306,
+      "probe": "dip_after_spike",
+      "ret": -0.846700390825446,
+      "skipped_busy": 154,
+      "skipped_cash": 79,
+      "taken": 17,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.4117647058823529
+    },
+    {
+      "clip": 0.01,
+      "final_equity": 0.027769215125519883,
+      "max_drawdown": -0.5600689611000764,
+      "pnl": -0.02223078487448012,
+      "probe": "dip_after_spike",
+      "ret": -0.4446156974896024,
+      "skipped_busy": 226,
+      "skipped_cash": 0,
+      "taken": 24,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.4166666666666667
+    }
+  ],
+  "equity": [
+    {
+      "coins": [
+        "38EAwp62Ek8JwLcVv1jkrGuyvtqYxdyjJs47AXqQpump",
+        "2Yoc2mTsGvVQFLTbFEZL3ix18FYQZuQ3F9D3B3Tdifav",
+        "38EAwp62Ek8JwLcVv1jkrGuyvtqYxdyjJs47AXqQpump",
+        "9xY2gowTETrRrjCUYhdrPvgfkA6SkcApybedanZmpump",
+        "9uSWFV56CLecSGMQSvFBRq5vBdY2qBaa8Pi1usJ4hwWY",
+        "Fv7Es2UwT2QcRhsbdCx1rC74ENHk3GCpNZtQ11qufDCP",
+        "3DuJh6p2ADBz25AKqKjvE45iUTYHy4RpEQqfNGeBpump",
+        "Ek5a6MHX3z2FKfdc8Pc54Fr55qQypnUa4Q93wC1Spump"
+      ],
+      "delay": 0,
+      "final_equity": 0.024304235884708356,
+      "hold": 50,
+      "max_drawdown": -0.7685946003316505,
+      "pnl": -0.025695764115291647,
+      "probe": "copy_bot",
+      "ret": -0.5139152823058328,
+      "skipped_busy": 59,
+      "skipped_cash": 111,
+      "taken": 8,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.375
+    },
+    {
+      "coins": [
+        "38EAwp62Ek8JwLcVv1jkrGuyvtqYxdyjJs47AXqQpump",
+        "2Yoc2mTsGvVQFLTbFEZL3ix18FYQZuQ3F9D3B3Tdifav",
+        "38EAwp62Ek8JwLcVv1jkrGuyvtqYxdyjJs47AXqQpump",
+        "9xY2gowTETrRrjCUYhdrPvgfkA6SkcApybedanZmpump",
+        "9xY2gowTETrRrjCUYhdrPvgfkA6SkcApybedanZmpump",
+        "2Yoc2mTsGvVQFLTbFEZL3ix18FYQZuQ3F9D3B3Tdifav",
+        "Ek5a6MHX3z2FKfdc8Pc54Fr55qQypnUa4Q93wC1Spump",
+        "F4ysPL2Q1xiP9hycLk9bAh1ZnfWN9Cmf5W1jL9ubpump",
+        "Ek5a6MHX3z2FKfdc8Pc54Fr55qQypnUa4Q93wC1Spump",
+        "A8ce6bgphgppPoR21KXmxnwJCb3cFbsG37RrnFSVcCw2",
+        "6sV1JrpWL4uHSJ3otsuBdbvC7uYTYK8hV2xpdCv2pump",
+        "5javwnNLA6kZLCFFkFwGmr3HnPGvqVxmsAEm7BA28nsx",
+        "FyhuuKLHSg92Kurg9BuupYeWZkKjk7NPcGzXS9iKpump",
+        "D59NoY9HgouFip9i5z3cU2N1Gs9G3crK3BiWE5rDpump"
+      ],
+      "delay": 2,
+      "final_equity": 0.04306080281433573,
+      "hold": 50,
+      "max_drawdown": -0.6999118198267866,
+      "pnl": -0.00693919718566427,
+      "probe": "copy_bot",
+      "ret": -0.1387839437132854,
+      "skipped_busy": 110,
+      "skipped_cash": 54,
+      "taken": 14,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.2857142857142857
+    },
+    {
+      "coins": [
+        "38EAwp62Ek8JwLcVv1jkrGuyvtqYxdyjJs47AXqQpump",
+        "7wXgYFVXKvv1NUecp4Et3MfeZzKSZPEWu8EEQad3FLAP",
+        "2KpTXKLC4EPnhvAuQ7Xe8jheUk1fqLsfnK47vcTGpump",
+        "DjeF1WTiSzyz54mGBTFGMfUDMK53nQaTBr2UqfJnpump",
+        "Fv7Es2UwT2QcRhsbdCx1rC74ENHk3GCpNZtQ11qufDCP",
+        "25fCALAxnWsJHh1varg1W8LMtasMSwFPAKwj6s7WZxS6",
+        "9xY2gowTETrRrjCUYhdrPvgfkA6SkcApybedanZmpump"
+      ],
+      "delay": 3,
+      "final_equity": 0.04750270728023532,
+      "hold": 20,
+      "max_drawdown": -0.25759787971382475,
+      "pnl": -0.0024972927197646835,
+      "probe": "copy_bot",
+      "ret": -0.04994585439529364,
+      "skipped_busy": 31,
+      "skipped_cash": 140,
+      "taken": 7,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.2857142857142857
+    },
+    {
+      "coins": [
+        "DTMSC5pMvgmEf6gKgUc1GY6EceHx8ztMtitSUD5npump",
+        "2KpTXKLC4EPnhvAuQ7Xe8jheUk1fqLsfnK47vcTGpump",
+        "2Yoc2mTsGvVQFLTbFEZL3ix18FYQZuQ3F9D3B3Tdifav",
+        "25fCALAxnWsJHh1varg1W8LMtasMSwFPAKwj6s7WZxS6",
+        "9uSWFV56CLecSGMQSvFBRq5vBdY2qBaa8Pi1usJ4hwWY",
+        "9xY2gowTETrRrjCUYhdrPvgfkA6SkcApybedanZmpump",
+        "2Yoc2mTsGvVQFLTbFEZL3ix18FYQZuQ3F9D3B3Tdifav",
+        "Ek5a6MHX3z2FKfdc8Pc54Fr55qQypnUa4Q93wC1Spump",
+        "Ek5a6MHX3z2FKfdc8Pc54Fr55qQypnUa4Q93wC1Spump"
+      ],
+      "delay": 0,
+      "final_equity": 0.037216546227582276,
+      "hold": 50,
+      "max_drawdown": -0.7240415819258734,
+      "pnl": -0.012783453772417727,
+      "probe": "counter_bot",
+      "ret": -0.2556690754483545,
+      "skipped_busy": 52,
+      "skipped_cash": 115,
+      "taken": 9,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.2222222222222222
+    },
+    {
+      "coins": [
+        "DTMSC5pMvgmEf6gKgUc1GY6EceHx8ztMtitSUD5npump",
+        "2KpTXKLC4EPnhvAuQ7Xe8jheUk1fqLsfnK47vcTGpump",
+        "2KpTXKLC4EPnhvAuQ7Xe8jheUk1fqLsfnK47vcTGpump",
+        "25fCALAxnWsJHh1varg1W8LMtasMSwFPAKwj6s7WZxS6",
+        "9uSWFV56CLecSGMQSvFBRq5vBdY2qBaa8Pi1usJ4hwWY",
+        "9xY2gowTETrRrjCUYhdrPvgfkA6SkcApybedanZmpump",
+        "2Yoc2mTsGvVQFLTbFEZL3ix18FYQZuQ3F9D3B3Tdifav",
+        "Ek5a6MHX3z2FKfdc8Pc54Fr55qQypnUa4Q93wC1Spump",
+        "DjeF1WTiSzyz54mGBTFGMfUDMK53nQaTBr2UqfJnpump",
+        "GZbgguJCeuEi2bqAkQPvokfFCHYeAom92NuugFFHXMVa",
+        "9xY2gowTETrRrjCUYhdrPvgfkA6SkcApybedanZmpump",
+        "6sV1JrpWL4uHSJ3otsuBdbvC7uYTYK8hV2xpdCv2pump",
+        "D59NoY9HgouFip9i5z3cU2N1Gs9G3crK3BiWE5rDpump",
+        "BBVx6c1pxJawUwAfsSJaqMbFUtdhhj4cYmFTL4vem1k8",
+        "BBVx6c1pxJawUwAfsSJaqMbFUtdhhj4cYmFTL4vem1k8",
+        "BBVx6c1pxJawUwAfsSJaqMbFUtdhhj4cYmFTL4vem1k8",
+        "CQKkWqSy8wCpR641UnJqBWCf1xFoMnAfgvBSUN35pump",
+        "CQKkWqSy8wCpR641UnJqBWCf1xFoMnAfgvBSUN35pump",
+        "HUEPLAR43bhy4kvzyikxQxFsijF83pPn5DNuSvDQpump",
+        "6eyD3hmr7FLWf76wyMYUhqdPbYP2HRrFpv2EaCu1suKk",
+        "FecWAPDpZXsdkKyR1yeXq8VqapFmLi79zUjhP96gpump",
+        "DVi8tDkAr82bdEV2EindodayeD36MDVAKxT9vM2Bpump",
+        "6tPQ3aMyyrVfQogfYpRAX5aYVYZ3m2n9u9BY1KfaZDPi",
+        "6KYNpfQvefd8wQdkkXpgmgh3i7C7WSjidJYhSSMvyyB2"
+      ],
+      "delay": 2,
+      "final_equity": 0.32282355917228955,
+      "hold": 50,
+      "max_drawdown": -0.608371841491705,
+      "pnl": 0.27282355917228956,
+      "probe": "counter_bot",
+      "ret": 5.456471183445791,
+      "skipped_busy": 152,
+      "skipped_cash": 0,
+      "taken": 24,
+      "top1_share": 0.4298994667062578,
+      "top3_share": 1.094074556574996,
+      "win_rate": 0.4166666666666667
+    },
+    {
+      "coins": [
+        "DTMSC5pMvgmEf6gKgUc1GY6EceHx8ztMtitSUD5npump",
+        "DTMSC5pMvgmEf6gKgUc1GY6EceHx8ztMtitSUD5npump",
+        "2KpTXKLC4EPnhvAuQ7Xe8jheUk1fqLsfnK47vcTGpump",
+        "25fCALAxnWsJHh1varg1W8LMtasMSwFPAKwj6s7WZxS6",
+        "2Yoc2mTsGvVQFLTbFEZL3ix18FYQZuQ3F9D3B3Tdifav",
+        "2KpTXKLC4EPnhvAuQ7Xe8jheUk1fqLsfnK47vcTGpump",
+        "25fCALAxnWsJHh1varg1W8LMtasMSwFPAKwj6s7WZxS6",
+        "Gzajtc2sowXFd9yDwh7pa7jPiNANoiyFRxgiGJB9pump",
+        "9uSWFV56CLecSGMQSvFBRq5vBdY2qBaa8Pi1usJ4hwWY",
+        "9uSWFV56CLecSGMQSvFBRq5vBdY2qBaa8Pi1usJ4hwWY",
+        "7wXgYFVXKvv1NUecp4Et3MfeZzKSZPEWu8EEQad3FLAP",
+        "2Yoc2mTsGvVQFLTbFEZL3ix18FYQZuQ3F9D3B3Tdifav",
+        "3DuJh6p2ADBz25AKqKjvE45iUTYHy4RpEQqfNGeBpump"
+      ],
+      "delay": 3,
+      "final_equity": 0.02518329726371405,
+      "hold": 20,
+      "max_drawdown": -0.6999670658652168,
+      "pnl": -0.024816702736285952,
+      "probe": "counter_bot",
+      "ret": -0.496334054725719,
+      "skipped_busy": 38,
+      "skipped_cash": 125,
+      "taken": 13,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.3076923076923077
+    },
+    {
+      "coins": [
+        "99AeHuEesYb4HWEESyPMPS66Xw2o8KbpR3poVz3hpump"
+      ],
+      "delay": 0,
+      "final_equity": 0.022758262014878735,
+      "hold": 50,
+      "max_drawdown": -0.5448347597024253,
+      "pnl": -0.027241737985121268,
+      "probe": "dip_after_spike",
+      "ret": -0.5448347597024253,
+      "skipped_busy": 13,
+      "skipped_cash": 236,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "coins": [
+        "99AeHuEesYb4HWEESyPMPS66Xw2o8KbpR3poVz3hpump"
+      ],
+      "delay": 2,
+      "final_equity": 0.016631288192238115,
+      "hold": 50,
+      "max_drawdown": -0.6673742361552377,
+      "pnl": -0.03336871180776189,
+      "probe": "dip_after_spike",
+      "ret": -0.6673742361552377,
+      "skipped_busy": 14,
+      "skipped_cash": 235,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "coins": [
+        "99AeHuEesYb4HWEESyPMPS66Xw2o8KbpR3poVz3hpump"
+      ],
+      "delay": 3,
+      "final_equity": 0.037453106473039705,
+      "hold": 20,
+      "max_drawdown": -0.2509378705392059,
+      "pnl": -0.012546893526960298,
+      "probe": "dip_after_spike",
+      "ret": -0.2509378705392059,
+      "skipped_busy": 7,
+      "skipped_cash": 242,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "coins": [
+        "Haj8FT29ZbgTccED464ML8T3FDa7BcJHmzumf6b5JLQf"
+      ],
+      "delay": 0,
+      "final_equity": 0.04934677872124191,
+      "hold": 50,
+      "max_drawdown": -0.013064425575161853,
+      "pnl": -0.0006532212787580954,
+      "probe": "launch_snipe",
+      "ret": -0.013064425575161853,
+      "skipped_busy": 6,
+      "skipped_cash": 210,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "coins": [
+        "Haj8FT29ZbgTccED464ML8T3FDa7BcJHmzumf6b5JLQf"
+      ],
+      "delay": 2,
+      "final_equity": 0.04934677872124191,
+      "hold": 50,
+      "max_drawdown": -0.013064425575161853,
+      "pnl": -0.0006532212787580954,
+      "probe": "launch_snipe",
+      "ret": -0.013064425575161853,
+      "skipped_busy": 6,
+      "skipped_cash": 210,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "coins": [
+        "Haj8FT29ZbgTccED464ML8T3FDa7BcJHmzumf6b5JLQf"
+      ],
+      "delay": 3,
+      "final_equity": 0.03729745420001486,
+      "hold": 20,
+      "max_drawdown": -0.25405091599970286,
+      "pnl": -0.012702545799985143,
+      "probe": "launch_snipe",
+      "ret": -0.25405091599970286,
+      "skipped_busy": 3,
+      "skipped_cash": 213,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "coins": [
+        "823pUsxYYjMx3dqxWed5NycoJGEU7Va5cRA3L6TVQEgc",
+        "25fCALAxnWsJHh1varg1W8LMtasMSwFPAKwj6s7WZxS6",
+        "AhiR6XnKpJkTGjgzbvxwmRiKvDaaecFMPHc2Q9VyYRLF",
+        "6SaGKJtsJqBKjbHi1VFyRb12a8WZV8GdFbvNufVaeDnU",
+        "6iPWqddwkGXVgTchrRCpHKxwb2H3CvKezTtcUSEdpump",
+        "EM76ErY8txCYug92kjHpCVjQwQ51ykWHwMiGj4o8uE2C",
+        "813JtUexcRX2AjKDhejQZc6L5V9wdKKkaZqcMa95JTxk",
+        "DkSVNtef2WqsPVyuMVUMyVVkXmUoEYFwgaq2U3hqbr2X",
+        "DkSVNtef2WqsPVyuMVUMyVVkXmUoEYFwgaq2U3hqbr2X",
+        "yiRZTQhLkXryt3jUXAqsQfEfHudtVAX9oniaYKHQJTV",
+        "3DuJh6p2ADBz25AKqKjvE45iUTYHy4RpEQqfNGeBpump",
+        "37tJCDyoik8SpZZ5Rm7Fz9Ns88vDKSL4eH8bTXJFmZQ1",
+        "8fy5a3DdJAbnzJa6U9dxgWvpKLajyVjxkmSVLMQMpump",
+        "2atSYLpVPCUJ4uZqivAMCZzX8U73eTp2j2zFsWV1pump",
+        "4XfhMatnzHm92oS7MAaX7gBwtArYbSBKM6po49AuRaki",
+        "B8D9ephTJRrczeLi7x47FnL32XrFYcXPmBwgujUnMxx5",
+        "6T2aHmkB2xY99VUrQTRyFCmDmH3kqF7BRNKgGwwSsp4j",
+        "BCX8CxcGCtznWDNPAz7wFAGFyq6FSZES6ZYv3osXpump",
+        "CQKkWqSy8wCpR641UnJqBWCf1xFoMnAfgvBSUN35pump",
+        "4z76WvPGJVuJGsam2p1SPWGujXRPWrQ5QHJwJfEyv2RZ",
+        "YSjSQf9KvjfhZNtSBAnWZLhK22NGP4BAjj6zorBpump",
+        "3vhtrMdLGX9KzscfW1Mc6bd9dBMQePmDKXi5WweNpump",
+        "FecWAPDpZXsdkKyR1yeXq8VqapFmLi79zUjhP96gpump",
+        "2KGZK7HX3n3fBjyFCboX7inpZ1Xpq5GHrZRVN92ef93E",
+        "FrBPNd2rJKvYuCB4bFv4mEuKp61p1eJVtCzhUeuMpump",
+        "6KYNpfQvefd8wQdkkXpgmgh3i7C7WSjidJYhSSMvyyB2",
+        "9aiNfKgaJykrAHkxyBX8ZLiLaZiJbnxsGT6WSwxSpump"
+      ],
+      "delay": 0,
+      "final_equity": 0.13569484964480316,
+      "hold": 50,
+      "max_drawdown": -0.8092020811061872,
+      "pnl": 0.08569484964480316,
+      "probe": "first_spike",
+      "ret": 1.7138969928960632,
+      "skipped_busy": 711,
+      "skipped_cash": 0,
+      "taken": 27,
+      "top1_share": 2.530368053947079,
+      "top3_share": 4.089063723954771,
+      "win_rate": 0.2962962962962963
+    },
+    {
+      "coins": [
+        "823pUsxYYjMx3dqxWed5NycoJGEU7Va5cRA3L6TVQEgc",
+        "25fCALAxnWsJHh1varg1W8LMtasMSwFPAKwj6s7WZxS6",
+        "EaJxHFBHLqELsZCngXa7FAjCaX7qrLPA1iPKkZtwjzfB",
+        "BmTCFiVpSGAgtVttzbgsYCGaYfxs43imRJGHGBeUpump",
+        "DzqoxzTkNSsxp1Ui9nnVkdg5hmFGr66ekdRG7GVHAuvA",
+        "8PxELXjKi2TzV8fMkQP6DvN4qEsZsvxoPhRpXeggpump",
+        "3QPkt8N7jLXoYvkxhJAqgWhu4xwmYTFtmrCkJtpopump",
+        "3vhtrMdLGX9KzscfW1Mc6bd9dBMQePmDKXi5WweNpump",
+        "6YonuxrZhAdFqHoi4K3DV7GSU5v67TXpSWXV43hYMXjN",
+        "GZbgguJCeuEi2bqAkQPvokfFCHYeAom92NuugFFHXMVa",
+        "9AiHTDEG9cXdJDshcYMcU3d8akPEn3C37jWyc5Afpump",
+        "GXaJnaXPZaTMSzodTMB4ssZpBXsTBwnCpx1CRy78pump",
+        "A5huzxYvTrh5yqkQxr7cQBDCwvtY7ZUvmPibGnuTpump",
+        "GXaJnaXPZaTMSzodTMB4ssZpBXsTBwnCpx1CRy78pump",
+        "5F8ranf8SjkjwF4c4YEauEGb8qaJNKPY8f4trsgA9311",
+        "2atSYLpVPCUJ4uZqivAMCZzX8U73eTp2j2zFsWV1pump",
+        "HswP3CnU1xHsGKtHwvtoveTkRQkWkxdrVV8uiC1Fo9c5",
+        "Gra8PpmN66T3dEwV6Ed8DxKGPJkuDHFnEaBzSrMBvmAK",
+        "BCX8CxcGCtznWDNPAz7wFAGFyq6FSZES6ZYv3osXpump",
+        "79hv442EByzYpoUHZFZdZqhLaRqw61wDn1S98AC5pump",
+        "3vhtrMdLGX9KzscfW1Mc6bd9dBMQePmDKXi5WweNpump",
+        "HUEPLAR43bhy4kvzyikxQxFsijF83pPn5DNuSvDQpump",
+        "2KGZK7HX3n3fBjyFCboX7inpZ1Xpq5GHrZRVN92ef93E",
+        "5BHe6vZqGbLxUD4qrezMegMAkNs3YQXg2LBCQAqNpump",
+        "DEiaWDBtW2L9z74Kfhp8tgry7CKbgGZdk1JVa8VGX5E8",
+        "2XsAAwkBUHz4tNm5hiyGSpBb2Zx9WTsTofx9YjFqpump"
+      ],
+      "delay": 2,
+      "final_equity": 1.0144341952294982,
+      "hold": 50,
+      "max_drawdown": -0.0993121377710734,
+      "pnl": 0.9644341952294981,
+      "probe": "first_spike",
+      "ret": 19.288683904589963,
+      "skipped_busy": 712,
+      "skipped_cash": 0,
+      "taken": 26,
+      "top1_share": 0.44518897123579243,
+      "top3_share": 0.9134206617489181,
+      "win_rate": 0.5384615384615384
+    },
+    {
+      "coins": [
+        "823pUsxYYjMx3dqxWed5NycoJGEU7Va5cRA3L6TVQEgc"
+      ],
+      "delay": 3,
+      "final_equity": 0.039862816696926054,
+      "hold": 20,
+      "max_drawdown": -0.20274366606147898,
+      "pnl": -0.010137183303073949,
+      "probe": "first_spike",
+      "ret": -0.20274366606147898,
+      "skipped_busy": 11,
+      "skipped_cash": 726,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "coins": [
+        "DqKyYU6Vc44gyoVRxAbNhr7bgpPK2dVkpY1rphifVxz"
+      ],
+      "delay": 0,
+      "final_equity": 0.04980534466313698,
+      "hold": 50,
+      "max_drawdown": -0.00389310673726051,
+      "pnl": -0.0001946553368630255,
+      "probe": "whale_exit_crumb",
+      "ret": -0.00389310673726051,
+      "skipped_busy": 60,
+      "skipped_cash": 1439,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    },
+    {
+      "coins": [
+        "DqKyYU6Vc44gyoVRxAbNhr7bgpPK2dVkpY1rphifVxz",
+        "47MpD2CfEZEmJESzkrAmtGi74ieuWC96o1hRRbTDpump",
+        "DqKyYU6Vc44gyoVRxAbNhr7bgpPK2dVkpY1rphifVxz",
+        "E9wwvBbpAf5Cg3wfpVDj3VNfLKPb3QRVGXLRD7wpzZX2"
+      ],
+      "delay": 2,
+      "final_equity": 0.049306476635271386,
+      "hold": 50,
+      "max_drawdown": -0.025266710106251256,
+      "pnl": -0.0006935233647286168,
+      "probe": "whale_exit_crumb",
+      "ret": -0.013870467294572308,
+      "skipped_busy": 250,
+      "skipped_cash": 1246,
+      "taken": 4,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.5
+    },
+    {
+      "coins": [
+        "DqKyYU6Vc44gyoVRxAbNhr7bgpPK2dVkpY1rphifVxz"
+      ],
+      "delay": 3,
+      "final_equity": 0.04980384565215667,
+      "hold": 20,
+      "max_drawdown": -0.003923086956866717,
+      "pnl": -0.00019615434784333446,
+      "probe": "whale_exit_crumb",
+      "ret": -0.003923086956866717,
+      "skipped_busy": 34,
+      "skipped_cash": 1465,
+      "taken": 1,
+      "top1_share": null,
+      "top3_share": null,
+      "win_rate": 0.0
+    }
+  ],
+  "fee_identity": {
+    "gross": [
+      0.0,
+      0.0,
+      2.4479248594611036e-05
+    ],
+    "net": [
+      -0.008959636836053497,
+      -0.008959636836053497,
+      -0.008959586170507128
+    ]
+  },
+  "placebo": [
+    {
+      "delay": 0,
+      "gap": 0.09697037803787496,
+      "hold": 20,
+      "placebo_mean": 0.004005148272479928,
+      "probe": "copy_bot",
+      "real_mean": 0.10097552631035489
+    },
+    {
+      "delay": 0,
+      "gap": 0.14529081283538336,
+      "hold": 50,
+      "placebo_mean": -0.023129409675376054,
+      "probe": "copy_bot",
+      "real_mean": 0.1221614031600073
+    },
+    {
+      "delay": 3,
+      "gap": 0.10052779311787224,
+      "hold": 20,
+      "placebo_mean": -0.019200663431574748,
+      "probe": "copy_bot",
+      "real_mean": 0.08132712968629749
+    },
+    {
+      "delay": 3,
+      "gap": 0.11555230077185885,
+      "hold": 50,
+      "placebo_mean": -0.035367130026901714,
+      "probe": "copy_bot",
+      "real_mean": 0.08018517074495714
+    },
+    {
+      "delay": 0,
+      "gap": 0.04092285380424053,
+      "hold": 20,
+      "placebo_mean": 0.014684898571766346,
+      "probe": "counter_bot",
+      "real_mean": 0.055607752376006875
+    },
+    {
+      "delay": 0,
+      "gap": 0.022393688257813738,
+      "hold": 50,
+      "placebo_mean": 0.07604049089597814,
+      "probe": "counter_bot",
+      "real_mean": 0.09843417915379188
+    },
+    {
+      "delay": 3,
+      "gap": 0.03961302432678743,
+      "hold": 20,
+      "placebo_mean": 0.024936022742164568,
+      "probe": "counter_bot",
+      "real_mean": 0.064549047068952
+    },
+    {
+      "delay": 3,
+      "gap": 0.0107136020521202,
+      "hold": 50,
+      "placebo_mean": 0.10267099510786509,
+      "probe": "counter_bot",
+      "real_mean": 0.11338459715998529
+    },
+    {
+      "delay": 0,
+      "gap": 0.1496137104488469,
+      "hold": 20,
+      "placebo_mean": -0.02203439275029639,
+      "probe": "dip_after_spike",
+      "real_mean": 0.1275793176985505
+    },
+    {
+      "delay": 0,
+      "gap": 0.2637477253676969,
+      "hold": 50,
+      "placebo_mean": -0.07438797393917067,
+      "probe": "dip_after_spike",
+      "real_mean": 0.18935975142852626
+    },
+    {
+      "delay": 3,
+      "gap": 0.17523327257407703,
+      "hold": 20,
+      "placebo_mean": -0.026651658621442947,
+      "probe": "dip_after_spike",
+      "real_mean": 0.14858161395263408
+    },
+    {
+      "delay": 3,
+      "gap": 0.1741203833414254,
+      "hold": 50,
+      "placebo_mean": -0.04279587977495939,
+      "probe": "dip_after_spike",
+      "real_mean": 0.13132450356646602
+    },
+    {
+      "delay": 0,
+      "gap": -0.004502914112385174,
+      "hold": 20,
+      "placebo_mean": 0.007783073382143694,
+      "probe": "launch_snipe",
+      "real_mean": 0.00328015926975852
+    },
+    {
+      "delay": 0,
+      "gap": 0.013380135792738154,
+      "hold": 50,
+      "placebo_mean": 0.06317991299830195,
+      "probe": "launch_snipe",
+      "real_mean": 0.0765600487910401
+    },
+    {
+      "delay": 3,
+      "gap": -0.013811626873947318,
+      "hold": 20,
+      "placebo_mean": 0.011700316183268724,
+      "probe": "launch_snipe",
+      "real_mean": -0.002111310690678595
+    },
+    {
+      "delay": 3,
+      "gap": -0.018277492818830912,
+      "hold": 50,
+      "placebo_mean": 0.0857130932853635,
+      "probe": "launch_snipe",
+      "real_mean": 0.06743560046653259
+    },
+    {
+      "delay": 0,
+      "gap": -0.0699254987162292,
+      "hold": 20,
+      "placebo_mean": 0.07790334266919528,
+      "probe": "first_spike",
+      "real_mean": 0.007977843952966074
+    },
+    {
+      "delay": 0,
+      "gap": -0.09638143025447646,
+      "hold": 50,
+      "placebo_mean": 0.14633855510247187,
+      "probe": "first_spike",
+      "real_mean": 0.049957124847995416
+    },
+    {
+      "delay": 3,
+      "gap": -0.04642081446834719,
+      "hold": 20,
+      "placebo_mean": 0.06362958429658683,
+      "probe": "first_spike",
+      "real_mean": 0.017208769828239635
+    },
+    {
+      "delay": 3,
+      "gap": -0.09578673248149705,
+      "hold": 50,
+      "placebo_mean": 0.14252089406748317,
+      "probe": "first_spike",
+      "real_mean": 0.04673416158598612
+    },
+    {
+      "delay": 0,
+      "gap": -0.01109663199434117,
+      "hold": 20,
+      "placebo_mean": -0.009655574732484873,
+      "probe": "whale_exit_crumb",
+      "real_mean": -0.020752206726826043
+    },
+    {
+      "delay": 0,
+      "gap": -0.010012214751462963,
+      "hold": 50,
+      "placebo_mean": -0.007607395223172608,
+      "probe": "whale_exit_crumb",
+      "real_mean": -0.01761960997463557
+    },
+    {
+      "delay": 3,
+      "gap": 0.0016772702624738896,
+      "hold": 20,
+      "placebo_mean": -0.009987068842779893,
+      "probe": "whale_exit_crumb",
+      "real_mean": -0.008309798580306003
+    },
+    {
+      "delay": 3,
+      "gap": 0.00021025371847788448,
+      "hold": 50,
+      "placebo_mean": -0.007110512836049144,
+      "probe": "whale_exit_crumb",
+      "real_mean": -0.00690025911757126
+    }
+  ],
+  "sample": {
+    "baseline_random": 1500,
+    "copy_bot": 178,
+    "counter_bot": 176,
+    "dip_after_spike": 250,
+    "first_spike": 738,
+    "graduation_drift": 5,
+    "launch_snipe": 217,
+    "whale_exit_crumb": 1500
+  }
+}

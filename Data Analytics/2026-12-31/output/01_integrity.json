@@ -1,0 +1,31 @@
+{
+  "duplicate_landed_keys": 0,
+  "landed": 79651,
+  "launches": 234,
+  "mayhem_share": 0.11625406852169014,
+  "mints": 1555,
+  "rows": 134877,
+  "slots": 1383,
+  "span_s": 299,
+  "tape": {
+    "kind": "dir",
+    "missing": [
+      "trade-detail"
+    ],
+    "tables": [
+      "trades",
+      "launches",
+      "events",
+      "graduations",
+      "liquidity"
+    ],
+    "tape": "tape/dec27-5min"
+  },
+  "tradable": 73234,
+  "tx_fee_median_sol": 5.01e-06,
+  "venues": {
+    "curve": 18509,
+    "pumpswap": 54725
+  },
+  "wallets": 22569
+}

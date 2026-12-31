@@ -1,0 +1,35 @@
+{
+  "source_zip": "tape/dec27-5min-sample-2026-12-27_2050-2055UTC_1550-1555EST-all-kinds.zip",
+  "source_zip_sha256": "28b8adb9e035b6d7ce65f702adf441ad2860dba43e5226f864d73072faf2167d",
+  "window_utc": "2026-12-27 20:50:00-20:55:00 (end exclusive)",
+  "slots": [
+    486736023,
+    486737406
+  ],
+  "tables": {
+    "trades": {
+      "rows": 134877,
+      "bytes": 7107428
+    },
+    "launches": {
+      "rows": 234,
+      "bytes": 38562
+    },
+    "graduations": {
+      "rows": 5,
+      "bytes": 11153
+    },
+    "events": {
+      "rows": 518,
+      "bytes": 53625
+    },
+    "liquidity": {
+      "rows": 233,
+      "bytes": 23972
+    }
+  },
+  "omitted_from_git": [
+    "trade-detail (7.1 MB, present only in the zip)",
+    "csv copies (present only in the zip)"
+  ]
+}

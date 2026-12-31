@@ -1,0 +1,30 @@
+{
+  "duplicate_landed_keys": 0,
+  "landed": 128654,
+  "launches": 0,
+  "mayhem_share": 1.0,
+  "mints": 1451,
+  "rows": 249282,
+  "slots": 16637,
+  "span_s": 3599,
+  "tape": {
+    "kind": "single-file",
+    "missing": [
+      "trade-detail",
+      "launches",
+      "events",
+      "graduations",
+      "liquidity"
+    ],
+    "tables": [
+      "trades"
+    ],
+    "tape": "/tmp/shadow/sample/dec26-random-hour-486086267-486102904.csv.gz"
+  },
+  "tradable": 99209,
+  "tx_fee_median_sol": 1.4676e-05,
+  "venues": {
+    "curve": 99209
+  },
+  "wallets": 483
+}

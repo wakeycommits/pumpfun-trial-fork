@@ -1,0 +1,167 @@
+{
+  "best_cells": [
+    {
+      "ci_hi": 0.3651877704514647,
+      "ci_lo": 0.0699664100596038,
+      "delay": 1,
+      "hold": 50,
+      "mean": 0.20525027269636806,
+      "median": -0.04912721979817203,
+      "n": 345,
+      "probe": "copy_bot",
+      "regime": "fixed"
+    },
+    {
+      "ci_hi": 0.15612948495256038,
+      "ci_lo": 0.057067262979388356,
+      "delay": 1,
+      "hold": 50,
+      "mean": 0.10770343810269997,
+      "median": 0.022356242625240164,
+      "n": 345,
+      "probe": "copy_bot",
+      "regime": "tp50_sl30"
+    },
+    {
+      "ci_hi": 0.13084960492391462,
+      "ci_lo": -0.029985686142962008,
+      "delay": 20,
+      "hold": 20,
+      "mean": 0.04619395370344255,
+      "median": -0.028584805697247417,
+      "n": 233,
+      "probe": "counter_bot",
+      "regime": "fixed"
+    },
+    {
+      "ci_hi": 0.09517066408973694,
+      "ci_lo": -0.009594709646508218,
+      "delay": 1,
+      "hold": 50,
+      "mean": 0.04245239488694316,
+      "median": -0.028584805697247417,
+      "n": 233,
+      "probe": "counter_bot",
+      "regime": "tp50_sl30"
+    },
+    {
+      "ci_hi": 0.289238841576474,
+      "ci_lo": -0.05733625235257319,
+      "delay": 50,
+      "hold": 50,
+      "mean": 0.07063903210619842,
+      "median": -0.02858480569724753,
+      "n": 609,
+      "probe": "dip_after_spike",
+      "regime": "fixed"
+    },
+    {
+      "ci_hi": 0.08097469809541236,
+      "ci_lo": -0.003007705771921897,
+      "delay": 4,
+      "hold": 50,
+      "mean": 0.03830646539634468,
+      "median": -0.17530110096312213,
+      "n": 609,
+      "probe": "dip_after_spike",
+      "regime": "tp50_sl30"
+    },
+    {
+      "ci_hi": 0.20338514863665338,
+      "ci_lo": -0.07903354073872272,
+      "delay": 0,
+      "hold": 50,
+      "mean": 0.04003757175901601,
+      "median": -0.2886512079382927,
+      "n": 1500,
+      "probe": "first_spike",
+      "regime": "fixed"
+    },
+    {
+      "ci_hi": 0.018486603522583137,
+      "ci_lo": -0.026774646237665425,
+      "delay": 0,
+      "hold": 20,
+      "mean": -0.003920272428896915,
+      "median": -0.12033214376932738,
+      "n": 1500,
+      "probe": "first_spike",
+      "regime": "tp50_sl30"
+    },
+    {
+      "ci_hi": 0.022404010428912217,
+      "ci_lo": -0.023853085181090816,
+      "delay": 2,
+      "hold": 20,
+      "mean": -0.001263893933513087,
+      "median": -0.028584805697247417,
+      "n": 1451,
+      "probe": "launch_snipe",
+      "regime": "fixed"
+    },
+    {
+      "ci_hi": 0.0333041426021273,
+      "ci_lo": -0.01195267052393632,
+      "delay": 3,
+      "hold": 50,
+      "mean": 0.01141200425692409,
+      "median": -0.04041251151610259,
+      "n": 1451,
+      "probe": "launch_snipe",
+      "regime": "tp50_sl30"
+    }
+  ],
+  "halflife": {
+    "copy_bot|fixed": {
+      "edge0": 1.1102230246251565e-16,
+      "half_delay": null,
+      "verdict": "median edge indistinguishable from noise"
+    },
+    "copy_bot|tp50_sl30": {
+      "edge0": 1.1102230246251565e-16,
+      "half_delay": null,
+      "verdict": "median edge indistinguishable from noise"
+    },
+    "counter_bot|fixed": {
+      "edge0": 0.0,
+      "half_delay": null,
+      "verdict": "never had a positive edge"
+    },
+    "counter_bot|tp50_sl30": {
+      "edge0": 0.0,
+      "half_delay": null,
+      "verdict": "never had a positive edge"
+    },
+    "dip_after_spike|fixed": {
+      "edge0": -0.0014859677282224037,
+      "half_delay": null,
+      "verdict": "never had a positive edge"
+    },
+    "dip_after_spike|tp50_sl30": {
+      "edge0": -1.1102230246251565e-16,
+      "half_delay": null,
+      "verdict": "never had a positive edge"
+    },
+    "first_spike|fixed": {
+      "edge0": 0.0,
+      "half_delay": null,
+      "verdict": "never had a positive edge"
+    },
+    "first_spike|tp50_sl30": {
+      "edge0": 0.0,
+      "half_delay": null,
+      "verdict": "never had a positive edge"
+    },
+    "launch_snipe|fixed": {
+      "edge0": 1.1102230246251565e-16,
+      "half_delay": null,
+      "verdict": "median edge indistinguishable from noise"
+    },
+    "launch_snipe|tp50_sl30": {
+      "edge0": 1.1102230246251565e-16,
+      "half_delay": null,
+      "verdict": "median edge indistinguishable from noise"
+    }
+  },
+  "ms_per_slot": 216.32505860431567
+}
