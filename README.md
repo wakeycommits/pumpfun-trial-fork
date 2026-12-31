@@ -143,3 +143,5 @@ PUMP_DB=data/pump.db python3 -m unittest discover tests  # replay everything you
 ## License
 
 [MIT](LICENSE)
+
+✅
