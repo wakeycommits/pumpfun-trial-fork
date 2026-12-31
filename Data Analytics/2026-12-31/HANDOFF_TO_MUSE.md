@@ -6,6 +6,29 @@ Everything you need is in this folder. Read this page, run one command, write on
 
 ---
 
+## Where you are working
+
+**Branch: `arena/edf81f59-pumpfun-trial-fork`.** This pack does not exist on `main` — main
+only has the `Data Analytics` folder itself. Do not open a branch of your own.
+
+```bash
+git fetch origin
+git checkout arena/edf81f59-pumpfun-trial-fork
+git pull --rebase origin arena/edf81f59-pumpfun-trial-fork
+```
+
+**Arena commits to this same branch**, interleaved with your runs, so two rules apply:
+
+1. `git pull --rebase` immediately before every commit. Never force-push, never reset, never
+   amend or rewrite a commit you did not make.
+2. In `Data Analytics/AgentLog`, **append only**. Arena appends there too. If a rebase conflicts
+   in that file, keep both sides and order the lines by timestamp — do not drop either side's
+   entries.
+
+Your scope on this branch is exactly two things: a new `output_muse/` directory, and appended
+lines in `Data Analytics/AgentLog`. Leave `scripts/`, `tape/`, `output/`, `output_dec26hour/`,
+`README.md` and this file untouched — they are cycle 1's evidence.
+
 ## What to run
 
 ```bash
@@ -27,7 +50,8 @@ destroys the comparison between cycles, which is the whole point of the handoff.
 
 ## What to write when it finishes
 
-Append exactly one line to `Data Analytics/AgentLog`:
+Commit `output_muse/` (adding, never amending), then append exactly one line to
+`Data Analytics/AgentLog`:
 
 ```
 2026-12-31 HH:MM EST | Muse | DONE dec27 cycle 1 -> Data Analytics/2026-12-31/output_muse/REPORT.md | <one-line verdict copied from the report's "Answer in one line">
