@@ -51,6 +51,13 @@ pumpfun dashboard --lang ko                       # 한국어 UI (or pick it in 
 pumpfun --help
 ```
 
+With a trade tape instead of a collector database (see [docs/r1-mayhem.md](docs/r1-mayhem.md)):
+
+```bash
+pumpfun import-tape tape.csv.gz --db data/mayhem.db
+pumpfun sim --strategy r1_agent_sell --mayhem --db data/mayhem.db --observe-delay 0 --land 1 --priority-fee 0
+```
+
 The collector uses the public mainnet RPC by default. It works, but it is rate limited and drops the connection now and then; set `SOLANA_WS_URL` to your own RPC websocket for anything long-running. Data goes to `./data`, or `$PUMPFUN_DATA`.
 
 ## How it works
@@ -100,17 +107,23 @@ class BuyWhenPopular(Strategy):
 
 Hooks: `on_create`, `on_trade`, `on_complete`, `on_tick` (called while you hold, and at times you ask for with `ctx.wake`), `on_fill`. Register it in `pumpfun/sim/strategies/__init__.py` to run it with `pumpfun sim --strategy <name>`. Use `--period tune` to shape the rules and `--period test` to judge them.
 
+`r1_agent_sell` is a worked example of a rule set that needs a universe the collector
+does not keep: Mayhem-mode coins, whose virtual SOL reserves a trading agent resets. It is
+run with `--mayhem` on a database built by `pumpfun import-tape`, and its rule set, the
+verification against the bot it came from, and what a couple of hours of data say are in
+[docs/r1-mayhem.md](docs/r1-mayhem.md).
+
 ## Project layout
 
 ```
 pumpfun/
   cli.py                 the `pumpfun` command
-  collect/               collector, log filter, IDL decoder, SQLite store, idl/pump.json
+  collect/               collector, log filter, IDL decoder, SQLite store, tape import, idl/pump.json
   sim/                   market model, replay, engine, report, runner, strategies/
   dashboard/             Streamlit app (i18n.py + ko.py: English UI with Korean)
   sample.py              build / unpack the bundled sample
   samples/               half an hour of real data (7.6 MB gzip)
-tests/                   50 tests, real mainnet transactions as fixtures
+tests/                   80 tests, real mainnet transactions as fixtures
 docs/                    design notes and protocol notes
 ```
 
@@ -125,7 +138,10 @@ PUMP_DB=data/pump.db python3 -m unittest discover tests  # replay everything you
 
 - Our own trades move the curve for our fills, but everyone else's recorded trades are replayed unchanged. Entry size is capped at 2% of the curve's reserves to keep that error small.
 - After graduation, positions are sold at the PumpSwap pool's opening reserves with a haircut; PumpSwap trades are not collected yet.
-- Mayhem-mode coins and coins paired with anything other than SOL are excluded.
+- Mayhem-mode coins and coins paired with anything other than SOL are excluded, unless
+  `--mayhem` is passed with a database built by `pumpfun import-tape` (see
+  [docs/r1-mayhem.md](docs/r1-mayhem.md)). For those coins the collector's own
+  `(slot, event)` order is kept, because a reserve chain cannot order them.
 - Pump.fun changes its programs every few weeks. When `decode_err` appears in the collector's output or the replay tests fail, update `pumpfun/collect/idl/pump.json` from [pump-public-docs](https://github.com/pump-fun/pump-public-docs).
 
 ## License

@@ -8,10 +8,11 @@ Replay of collected Pump events for the paper-trading simulator.
 Three jobs (docs/sim-design.md sections 2, 3 and 5.1):
 
 1. Universe: which coins can be simulated, and why the others cannot.
-   A coin is in when its CreateEvent was seen, it is SOL-paired and not mayhem,
-   and its trades chain cleanly from the create. Its observation ends at the end
-   of the collector's covered slot range that contains the create; later trades
-   are dropped (the collector may have missed some while it was not listening).
+   A coin is in when its CreateEvent was seen, it is SOL-paired and not mayhem
+   (unless `include_mayhem` is set), and its trades chain cleanly from the create.
+   Its observation ends at the end of the collector's covered slot range that
+   contains the create; later trades are dropped (the collector may have missed some
+   while it was not listening).
 2. Order: the stream does not keep transaction order inside a slot, so trades
    are put back in on-chain order by chaining reserves. Each TradeEvent reports
    the curve right after the trade, which gives the state right before it; the
@@ -60,6 +61,7 @@ class Trade:
     fee: int
     creator_fee: int
     state_after: CurveState
+    sol_amount: Optional[int] = None   # the trade's SOL, as the event recorded it
 
 
 @dataclass(frozen=True)
@@ -204,18 +206,24 @@ def seconds_per_slot(db_path) -> float:
         last = db.execute("SELECT slot, timestamp FROM coins WHERE rowid = (SELECT max(rowid) FROM coins)").fetchone()
     if not first or not last or last[0] - first[0] < MIN_SLOTS_TO_MEASURE:
         return NOMINAL_SECONDS_PER_SLOT
-    return (last[1] - first[1]) / (last[0] - first[0])
+    measured = (last[1] - first[1]) / (last[0] - first[0])
+    return measured if measured > 0 else NOMINAL_SECONDS_PER_SLOT
 
 
 def slots_per_minute(db_path) -> float:
     return 60 / seconds_per_slot(db_path)
 
 
-def load_universe(db_path, since_slot: Optional[int] = None) -> Universe:
+def load_universe(db_path, since_slot: Optional[int] = None, include_mayhem: bool = False) -> Universe:
     """
     Coins created at or after `since_slot` (all coins when None) and their trades.
     Only the trades of coins that can be simulated are turned into Python objects;
     the rest of the scan is just counted, which keeps memory and time down.
+
+    `include_mayhem` (default False) also admits mayhem-mode coins. Their virtual SOL
+    reserves are reset by a trading agent, so the reserve chain that orders trades
+    does not exist for them: their trades keep the order the collector saw instead
+    (see `_build_coin`). Only strategies written for them want this.
     """
     db = connect_readonly(db_path)
     db.row_factory = sqlite3.Row
@@ -230,7 +238,7 @@ def load_universe(db_path, since_slot: Optional[int] = None) -> Universe:
     for c in db.execute("SELECT * FROM coins WHERE signature != ? AND slot >= ? ORDER BY slot",
                         (PHANTOM_SIGNATURE, since)):
         c = dict(c)
-        reason = _exclusion(c)
+        reason = _exclusion(c, include_mayhem)
         if reason:
             excluded[reason] += 1
         candidates[c["mint"]] = c if reason is None else None
@@ -280,10 +288,10 @@ def load_universe(db_path, since_slot: Optional[int] = None) -> Universe:
     return Universe(coins, excluded, ranges, +dropped)
 
 
-def _exclusion(c: dict) -> Optional[str]:
+def _exclusion(c: dict, include_mayhem: bool = False) -> Optional[str]:
     if c["quote_mint"] != ZERO_PUBKEY:
         return "not SOL-paired"
-    if c["is_mayhem_mode"]:
+    if c["is_mayhem_mode"] and not include_mayhem:
         return "mayhem mode"
     if c["is_cashback_enabled"]:
         return "cashback coin"
@@ -298,17 +306,25 @@ def _build_coin(c: dict, rows: List[dict], events: List[dict],
     until = covering[1]
     kept = [r for r in rows if r["slot"] <= until]
     start = CurveState.from_create_event(c)
-    try:
-        ordered = order_by_reserve_chain(start, kept)
-    except ChainError as e:
-        return None, str(e).split(":")[0], len(rows) - len(kept)
+    if c["is_mayhem_mode"]:
+        # An agent resets this coin's virtual SOL reserves, so a trade's reserves do
+        # not follow from the trade before it and the chain cannot order them. Keep
+        # the collector's own (slot, event) order: every row still reports the true
+        # reserves after it, which is all a fill or a rule needs.
+        ordered = sorted(kept, key=lambda r: (r["slot"], r["event_index"]))
+    else:
+        try:
+            ordered = order_by_reserve_chain(start, kept)
+        except ChainError as e:
+            return None, str(e).split(":")[0], len(rows) - len(kept)
     slots = [r["slot"] for r in ordered]
     if slots != sorted(slots) or (slots and slots[0] < c["slot"]):
         return None, "chain out of slot order", len(rows) - len(kept)
 
     trades = [Trade(r["signature"], r["event_index"], r["slot"], i, bool(r["is_buy"]), r["user"],
                     r["ix_name"], r["quote_amount"], r["token_amount"], r["fee"], r["creator_fee"],
-                    CurveState.after_trade_event(r, c["token_total_supply"]))
+                    CurveState.after_trade_event(r, c["token_total_supply"]),
+                    r["sol_amount"] if "sol_amount" in r else None)
               for i, r in enumerate(ordered)]
     coin = CoinHistory(c["mint"], c["name"], c["symbol"], c["creator"], c["slot"], c["signature"], start,
                        FeeRates.for_creator(c["creator"], PROTOCOL_FEE_BPS), trades, until)
