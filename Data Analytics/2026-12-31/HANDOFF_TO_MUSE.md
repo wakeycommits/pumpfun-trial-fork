@@ -33,8 +33,12 @@ lines in `Data Analytics/AgentLog`. Leave `scripts/`, `tape/`, `output/`, `outpu
 
 ```bash
 cd "Data Analytics/2026-12-31"
-./scripts/run_all.sh tape/dec27-5min output_muse
+python3 -m venv .venv && ./.venv/bin/pip install -q -r requirements.txt   # first run only
+PYTHON=./.venv/bin/python ./scripts/run_all.sh tape/dec27-5min output_muse
 ```
+
+`requirements.txt` is in this folder. `.venv` is gitignored, so create your own — if you skip
+this, `run_all.sh` stops with `missing python packages: pandas, numpy` and nothing is written.
 
 * `tape/dec27-5min/` is the 5-minute slice (2026-12-27 20:50–20:55 UTC) as parquet:
   `trades` 134,877 rows, `launches` 234, `graduations` 5, `events` 518, `liquidity` 233.

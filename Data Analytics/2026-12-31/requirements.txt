@@ -1,0 +1,6 @@
+# Scan pack dependencies. Validated on pandas 3.1.2 / numpy 2.4.6 / pyarrow 26.0.1.
+# The code sticks to long-stable pandas APIs, so pandas 2.x should also work;
+# if you hit an API error, pin to the versions above before changing any script.
+pandas>=2.0,<4
+numpy>=1.24
+pyarrow>=12          # only needed for .parquet tapes (tape/dec27-5min is parquet)
